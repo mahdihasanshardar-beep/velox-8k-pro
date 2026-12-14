@@ -67,6 +67,7 @@ jobs:
 
       - name: Apply App Logo & Android Permissions
         run: |
+          pip install --break-system-packages --quiet pillow
           python3 - << 'EOF'
           import os
           from PIL import Image
