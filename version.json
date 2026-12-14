@@ -1,6 +1,6 @@
 {
-  "version": "2.7.1",
+  "version": "2.7.2",
   "size": "15.1 MB",
-  "notes": "TextureView visible 4K/8K video rendering, Direct In-App APK Installer & Consistent Keystore",
+  "notes": "Fixed black screen in native ExoPlayer by skipping WebView requestFullscreen overlay + v2.7.2 OTA",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
