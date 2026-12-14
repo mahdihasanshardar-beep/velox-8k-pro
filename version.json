@@ -1,6 +1,6 @@
 {
-  "version": "2.6.1",
+  "version": "2.6.2",
   "size": "15.1 MB",
-  "notes": "True Native Auto-Rotate Landscape & Immersive Fullscreen (Hides Status/Nav Bars) + Step-by-Step Back",
+  "notes": "Removed storage picker from Allow button completely; native MediaStore auto-scan only",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
