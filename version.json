@@ -1,6 +1,6 @@
 {
-  "version": "2.7.0",
+  "version": "2.7.1",
   "size": "15.1 MB",
-  "notes": "Native Media3 ExoPlayer 4K/8K & Long-Video Hardware Engine (All Formats, Zero Lag)",
+  "notes": "TextureView visible 4K/8K video rendering, Direct In-App APK Installer & Consistent Keystore",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
