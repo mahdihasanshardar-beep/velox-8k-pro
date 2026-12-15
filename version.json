@@ -1,6 +1,6 @@
 {
-  "version": "2.8.6",
+  "version": "2.8.7",
   "size": "15.1 MB",
-  "notes": "v2.8.6: Fixed video playback WAKE_LOCK crash using keepScreenOn and enabled automatic GitHub Release APK publishing for In-App OTA updates.",
+  "notes": "v2.8.7: Real video thumbnails everywhere, centered modern player controls, top Background Audio button, PiP Window, Night Vision AI, Smart Skip Silence, Smart Sensors, and permanent apksigner OTA.",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
