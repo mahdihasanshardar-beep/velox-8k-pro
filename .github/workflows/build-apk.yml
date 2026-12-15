@@ -105,13 +105,15 @@ jobs:
           manifest_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(manifest_path):
               m = open(manifest_path).read()
-              perms = '''    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'''
+              perms = "\n".join([
+                  '    <uses-permission android:name="android.permission.INTERNET" />',
+                  '    <uses-permission android:name="android.permission.WAKE_LOCK" />',
+                  '    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />',
+                  '    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />',
+                  '    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />',
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />',
+                  '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',
+              ])
               if "READ_MEDIA_VIDEO" not in m:
                   m = m.replace('<application', perms + '\n    <application', 1)
               if "supportsPictureInPicture" not in m:
@@ -177,7 +179,7 @@ jobs:
           name: velox-8k-pro-apk
           path: velox-8k-pro.apk
 
-      - name: Publish GitHub Release APK (For In-App OTA)
+      - name: Publish GitHub Release APK (For In-Place OTA)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
