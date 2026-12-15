@@ -1,6 +1,6 @@
 {
-  "version": "2.8.5",
+  "version": "2.8.6",
   "size": "15.1 MB",
-  "notes": "v2.8.5: Clean MX-style player HUD with live Settings drawer, top-left clock & colorful remaining countdown, center double-tap Play/Pause, fast 4K/8K seekbar & chapters, manual Rotate button, and dual-layer native resume.",
+  "notes": "v2.8.6: Fixed video playback WAKE_LOCK crash using keepScreenOn and enabled automatic GitHub Release APK publishing for In-App OTA updates.",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
