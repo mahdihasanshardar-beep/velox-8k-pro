@@ -1,6 +1,6 @@
 {
   "version": "2.8.8",
-  "size": "15.1 MB",
-  "notes": "v2.8.8: Fixed real video thumbnail extraction using multi-fallback MediaStore, ThumbnailUtils, and MediaMetadataRetriever (URI + file path).",
-  "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
+  "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
+  "size": "8.0 MB",
+  "notes": "v2.8.8: Fixed real video thumbnail extraction using multi-fallback MediaStore, ThumbnailUtils, and MediaMetadataRetriever (URI + file path)."
 }
