@@ -33,7 +33,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
+          
 
       - name: Install Pillow for App Icon
         run: python3 -m pip install --quiet pillow
