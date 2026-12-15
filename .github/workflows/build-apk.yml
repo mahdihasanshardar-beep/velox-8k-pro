@@ -1,4 +1,4 @@
-name: Auto-Unzip, Build APK & Publish OTA Update
+name: Build VELOX 8K PRO APK
 
 on:
   push:
@@ -9,42 +9,19 @@ permissions:
   contents: write
 
 jobs:
-  build-and-publish:
+  build-android-apk:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Auto-Unzip Uploaded Project ZIP
+      - name: Extract Source ZIP (If Present)
         run: |
-          for z in *.zip; do
-            if [ -f "$z" ]; then
-              echo "Unzipping $z..."
-              unzip -o "$z" -d .
-            fi
-          done
-
-      - name: Auto-Configure OTA Manifest & Release URL
-        run: |
-          python3 - << 'EOF'
-          import json, os
-          repo = os.environ.get("GITHUB_REPOSITORY", "")
-          branch = os.environ.get("GITHUB_REF_NAME", "main")
-          ota_url = f"https://raw.githubusercontent.com/{repo}/{branch}/version.json"
-          apk_url = f"https://github.com/{repo}/releases/latest/download/velox-8k-pro.apk"
-
-          idx = "www/index.html"
-          if os.path.exists(idx):
-              s = open(idx).read().replace("__AUTO_GITHUB_OTA_URL__", ota_url)
-              open(idx, "w").write(s)
-
-          ver_file = "version.json"
-          if os.path.exists(ver_file):
-              v = json.load(open(ver_file))
-              v["apkUrl"] = apk_url
-              open(ver_file, "w").write(json.dumps(v, indent=2, ensure_ascii=False))
-          EOF
+          if [ -f "velox-8k-pro-source.zip" ]; then
+            unzip -o velox-8k-pro-source.zip -d .
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -56,6 +33,42 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: 'gradle'
+
+      - name: Install Pillow for App Icon
+        run: python3 -m pip install --quiet pillow
+
+      - name: Configure Google Maven Mirror (Fix 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/mirror.gradle
+          allprojects {
+            buildscript {
+              repositories {
+                all { ArtifactRepository repo ->
+                  if (repo instanceof MavenArtifactRepository) {
+                    def url = repo.url.toString()
+                    if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
+                      remove repo
+                      maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
+                    }
+                  }
+                }
+              }
+            }
+            repositories {
+              all { ArtifactRepository repo ->
+                if (repo instanceof MavenArtifactRepository) {
+                  def url = repo.url.toString()
+                  if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
+                    remove repo
+                    maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
+                  }
+                }
+              }
+            }
+          }
+          EOF
 
       - name: Install Dependencies & Initialize Android
         run: |
@@ -67,7 +80,6 @@ jobs:
 
       - name: Apply App Logo & Android Permissions
         run: |
-          pip install --break-system-packages --quiet pillow
           python3 - << 'EOF'
           import os
           from PIL import Image
@@ -93,35 +105,112 @@ jobs:
           manifest_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(manifest_path):
               m = open(manifest_path).read()
-              perms = "\n".join([
-                  '    <uses-permission android:name="android.permission.INTERNET" />',
-                  '    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />',
-                  '    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />',
-                  '    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />'
-              ])
+              perms = '''    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />'''
               if "READ_MEDIA_VIDEO" not in m:
                   m = m.replace('<application', perms + '\n    <application', 1)
-                  open(manifest_path, 'w').write(m)
+              if "supportsPictureInPicture" not in m:
+                  m = m.replace('<activity', '<activity android:supportsPictureInPicture="true" android:resizeableActivity="true"', 1)
+              open(manifest_path, 'w').write(m)
           EOF
 
-      - name: Build Debug APK
+      - name: Use Consistent Signing Keystore & Version (In-Place OTA)
+        run: |
+          mkdir -p ~/.android
+          if [ -f "velox-debug.keystore" ]; then
+            cp velox-debug.keystore ~/.android/debug.keystore
+          else
+            echo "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" | base64 -d > ~/.android/debug.keystore
+          fi
+          python3 - << 'PYEOF'
+          import json, os, re
+          pkg = json.load(open("package.json"))
+          ver = pkg.get("version", "2.8.8")
+          parts = [int(x) for x in ver.split(".")[:3]]
+          while len(parts) < 3:
+              parts.append(0)
+          vcode = parts[0] * 10000 + parts[1] * 100 + parts[2]
+          bg = open("android/app/build.gradle").read()
+          bg = re.sub(r'versionCode\s+\d+', f'versionCode {vcode}', bg)
+          bg = re.sub(r'versionName\s+"[^"]+"', f'versionName "{ver}"', bg)
+          ks_path = os.path.expanduser("~/.android/debug.keystore").replace("\\", "/")
+          if "signingConfigs" not in bg:
+              sign_block = (
+                  '    signingConfigs {\n'
+                  '        debug {\n'
+                  f'            storeFile file("{ks_path}")\n'
+                  '            storePassword "android"\n'
+                  '            keyAlias "androiddebugkey"\n'
+                  '            keyPassword "android"\n'
+                  '        }\n'
+                  '    }\n'
+                  '    buildTypes {'
+              )
+              bg = bg.replace("    buildTypes {", sign_block, 1)
+              bg = re.sub(r'buildTypes\s*\{\s*release\s*\{', 'buildTypes {\n        debug {\n            signingConfig signingConfigs.debug\n        }\n        release {', bg, count=1)
+          open("android/app/build.gradle", "w").write(bg)
+          print(f"Configured Android versionCode={vcode}, versionName={ver}, keystore={ks_path}")
+          PYEOF
+
+      - name: Build & Force-Sign APK with Permanent Keystore
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../velox-8k-pro.apk
+          ./gradlew assembleDebug --no-daemon --max-workers=2
+          cd ..
+          APKSIGNER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name "apksigner" 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" sign --ks ~/.android/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out velox-8k-pro.apk android/app/build/outputs/apk/debug/app-debug.apk
+            "$APKSIGNER" verify --print-certs velox-8k-pro.apk
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk velox-8k-pro.apk
+          fi
 
-      - name: Publish APK to GitHub Releases
-        uses: softprops/action-gh-release@v2
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: latest
-          name: VELOX 8K PRO Latest APK
-          files: velox-8k-pro.apk
-          overwrite: true
+          name: velox-8k-pro-apk
+          path: velox-8k-pro.apk
 
-      - name: Push Updated version.json for In-App OTA
+      - name: Publish GitHub Release APK (For In-App OTA)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          VER=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')
+          if gh release view "latest" >/dev/null 2>&1; then
+            gh release upload "latest" velox-8k-pro.apk --clobber
+            gh release edit "latest" --title "VELOX 8K PRO v${VER}" --notes "VELOX 8K PRO v${VER} (Permanent Keystore OTA)"
+          else
+            gh release create "latest" velox-8k-pro.apk --title "VELOX 8K PRO v${VER}" --notes "VELOX 8K PRO v${VER} (Permanent Keystore OTA)"
+          fi
+
+      - name: Auto-update OTA version.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'PYEOF'
+          import json, os
+          pkg = json.load(open("package.json"))
+          ver = pkg.get("version", "2.8.8")
+          sz = os.path.getsize("velox-8k-pro.apk")
+          mb = f"{sz / (1024 * 1024):.1f} MB"
+          vj = {"version": ver, "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk", "size": mb, "notes": f"VELOX 8K PRO v{ver}"}
+          if os.path.exists("version.json"):
+              try:
+                  old_v = json.load(open("version.json"))
+                  if old_v.get("notes"):
+                      vj["notes"] = old_v["notes"]
+              except Exception:
+                  pass
+          json.dump(vj, open("version.json", "w"), indent=2)
+          PYEOF
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json
-          git diff --staged --quiet || (git commit -m "Auto-update OTA version.json" && git push)
+          git diff --cached --quiet || git commit -m "Auto-update OTA version.json [skip ci]"
+          git push
