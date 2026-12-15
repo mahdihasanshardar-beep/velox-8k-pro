@@ -1,6 +1,6 @@
 {
-  "version": "2.8.4",
+  "version": "2.8.5",
   "size": "15.1 MB",
-  "notes": "VELOX 8K PRO v2.8.4 — Fullscreen Pinch-Zoom over Black Bars, Fixed Volume 0% Jump, Horizontal Swipe Seek, No Restart & Safe Double-Back Exit",
+  "notes": "v2.8.5: Clean MX-style player HUD with live Settings drawer, top-left clock & colorful remaining countdown, center double-tap Play/Pause, fast 4K/8K seekbar & chapters, manual Rotate button, and dual-layer native resume.",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk"
 }
