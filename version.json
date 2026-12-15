@@ -1,6 +1,6 @@
 {
-  "version": "2.9.0",
+  "version": "2.9.1",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "8.0 MB",
-  "notes": "v2.9.0: Open on All Folders, Pull-to-Refresh, accurate durations, working 3-dot menu, clean transparent player clock (with seconds) & countdown, centered chapters, lag-free brightness/volume swipe, fixed Background Audio & Minimize/Auto-PiP."
+  "size": "8.1 MB",
+  "notes": "v2.9.1: Cyber-Octagon & Hex-Pill Spatial HUD, interactive Background Audio capsule with Prev/Next track switch, finger-draggable laser seekbar, and permanent custom portrait artwork."
 }
