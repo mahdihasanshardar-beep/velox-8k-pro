@@ -1,6 +1,6 @@
 {
-  "version": "2.8.9",
+  "version": "2.9.0",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "8.0 MB",
-  "notes": "v2.8.9: Fixed Android HARDWARE bitmap thumbnails + PFD extraction, added VeloxAudioService foreground background audio, and Auto-PiP floating mini-player on minimize."
+  "notes": "v2.9.0: Open on All Folders, Pull-to-Refresh, accurate durations, working 3-dot menu, clean transparent player clock (with seconds) & countdown, centered chapters, lag-free brightness/volume swipe, fixed Background Audio & Minimize/Auto-PiP."
 }
