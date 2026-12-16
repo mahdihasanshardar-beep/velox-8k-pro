@@ -1,6 +1,6 @@
 {
-  "version": "2.9.2",
+  "version": "2.9.3",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "8.1 MB",
-  "notes": "v2.9.2: Fixed Mini-Video floating window crash, enabled Android 13+ Background Audio notification controls, and eliminated cold-start black screen with instant boot splash."
+  "notes": "v2.9.3: System MediaStyle Capsule notification with seekbar & clean icon controls, fixed Auto-PiP on Library/Background Audio, and improved OTA release title detection."
 }
