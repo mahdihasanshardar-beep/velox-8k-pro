@@ -1,6 +1,6 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "8.1 MB",
-  "notes": "v2.9.4: Fixed AI visual filters, background audio persists after closing app from recents, Audio Music Folders tab, permanent MediaStore delete, original app logo, and Private Vault hide/unhide with picker & playback."
+  "notes": "v2.9.5: Switched native ExoPlayer default rendering to zero-copy SurfaceView + hardware MediaCodec priority to eliminate 4K/60fps video stutter, while keeping TextureView for AI visual filters."
 }
