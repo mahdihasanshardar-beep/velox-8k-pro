@@ -1,6 +1,6 @@
 {
-  "version": "2.9.6",
+  "version": "2.9.7",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "12.1 MB",
-  "notes": "v2.9.6: All-in-One lag-free engine with Media3 1.5.0 + FFmpeg multi-format decoder (AC3/E-AC3/DTS/TrueHD/AVI/FLV/MKV), seamless frame-rate sync, 5s back-buffer instant seek, and zero-copy SurfaceView."
+  "notes": "v2.9.7: Removed forced async MediaCodec queueing (fixes B-frame/HEVC stutter), tuned lean 4K buffer to eliminate GC pauses, and throttled localStorage resume writes to 5s."
 }
