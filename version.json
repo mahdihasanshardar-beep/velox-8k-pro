@@ -1,6 +1,6 @@
 {
-  "version": "2.9.3",
+  "version": "2.9.4",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "8.1 MB",
-  "notes": "v2.9.3: System MediaStyle Capsule notification with seekbar & clean icon controls, fixed Auto-PiP on Library/Background Audio, and improved OTA release title detection."
+  "notes": "v2.9.4: Fixed AI visual filters, background audio persists after closing app from recents, Audio Music Folders tab, permanent MediaStore delete, original app logo, and Private Vault hide/unhide with picker & playback."
 }
