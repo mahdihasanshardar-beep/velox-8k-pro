@@ -1,6 +1,6 @@
 {
-  "version": "2.9.5",
+  "version": "2.9.6",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "8.1 MB",
-  "notes": "v2.9.5: Switched native ExoPlayer default rendering to zero-copy SurfaceView + hardware MediaCodec priority to eliminate 4K/60fps video stutter, while keeping TextureView for AI visual filters."
+  "size": "12.1 MB",
+  "notes": "v2.9.6: All-in-One lag-free engine with Media3 1.5.0 + FFmpeg multi-format decoder (AC3/E-AC3/DTS/TrueHD/AVI/FLV/MKV), seamless frame-rate sync, 5s back-buffer instant seek, and zero-copy SurfaceView."
 }
