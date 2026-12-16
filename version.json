@@ -1,6 +1,6 @@
 {
-  "version": "2.9.8",
+  "version": "2.9.9",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "12.1 MB",
-  "notes": "v2.9.8: 64MB 4K buffer cap, WakeMode LOCAL to prevent CPU/GPU throttling, and zero WebView DOM repaints when player HUD is hidden."
+  "size": "32.1 MB",
+  "notes": "VELOX 8K PRO v2.9.9: NextLib dav1d 4K60 AV1 + FFmpeg zero-lag engine, disk-cached thumbnails for all codecs, Rebuild Thumbnails & Media Properties."
 }
