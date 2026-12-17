@@ -1,6 +1,6 @@
 {
-  "version": "2.11.0",
+  "version": "2.11.1",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.1 MB",
-  "notes": "VELOX 8K PRO v2.11.0: True live Mini-Player (visible TextureView + 1-finger drag + native Expand/PiP/Play-Pause/Close controls), bulletproof Android System PiP (clamped aspect ratio + auto-enter PiP on Home even from Mini-Player), default 16:9 full-screen ratio on every play, continuous remaining countdown timer, folder-scoped video queue & seamless background audio auto-next, permanent folder move/copy persistence, folder long-press select & delete, and Android Back button clears active selection cleanly."
+  "notes": "VELOX 8K PRO v2.11.1: 3-pass MX-Player-grade video scanner (MediaStore.Video + MediaStore.Files + direct storage fallback for 26GB+ movies & .mkv/.ts/.m2ts/.avi/.mov), pure full-video System PiP (WebView hidden while in PiP), PiP X dismiss stops ALL playback with zero ghost audio, clicking any video during Mini-Player restores normal fullscreen cleanly, resume blank-surface fix, Portrait hold-speed pill overlap fix, and bottom HUD double-slash fix."
 }
