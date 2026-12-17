@@ -1,6 +1,6 @@
 {
-  "version": "2.9.9",
+  "version": "2.10.0",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.1 MB",
-  "notes": "VELOX 8K PRO v2.9.9: NextLib dav1d 4K60 AV1 + FFmpeg zero-lag engine, disk-cached thumbnails for all codecs, Rebuild Thumbnails & Media Properties."
+  "notes": "VELOX 8K PRO v2.10.0: NextLib dav1d 4K60 AV1 + FFmpeg engine (Media3 1.10.1, minSdk 23), disk-cached thumbnails for all codecs, full selection UI (blue checkmarks, X / count / Play / Info / 3-dot menu, File Transfer, Play using..., Rebuild Thumbnails, 7-icon bottom bar, no text copy on long-press), NEW unwatched video & folder count badges, last-played folder highlight, 2-line titles, floating resume play button, left-side 2x Rewind / right-side 2x Fast Forward, 150% Volume Boost Lock, Private Vault Decoy PIN, Double-Tap Seek customization (5s-30s), and Smart Folder Color Tags."
 }
