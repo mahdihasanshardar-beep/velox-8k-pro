@@ -1,6 +1,6 @@
 {
-  "version": "2.11.5",
+  "version": "2.11.6",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.11.5: Pure System PiP with Play/Pause RemoteAction + Mini-Player Mute/Close fix, distortion-free default fullscreen aspect ratio, 6-system categorized Player Settings Hub, bilingual version-aware Welcome Feature Tour (Mahdi's Special Cinema Universe), plus 15 new futuristic features (Mood Lighting, Eye-Care 45m Filter, Ghost Mode, Smart Audio, Cinema Ticket Card, Scene Bookmarks, Focus Vignette, Dual Touch Hold 0.5x/2x, Movie Accent Sync, Audio & Focus Guard, Binge Countdown, Mirror/Flip, Glow Slider, Resume Reminder Note, Subtitle Style Studio)."
+  "notes": "VELOX 8K PRO v2.11.6: Critical fix for Pro & Share / futuristic feature buttons (resolved state & getVms scoping ReferenceErrors), redesigned Cinema Ticket Card as a vibrant native HTML/CSS VIP Digital Cinema Pass with official VELOX 8K logo and per-video live frame / thumbnail banner + Save PNG & Share fallback, added direct close (\u2715) buttons on Spatial Stats HUD & NPU Live HUD, instant non-blocking Wi-Fi Beam QR modal, auto-closing Player Settings drawer on HUD toggles, and z-index: 9999 layering across all modals."
 }
