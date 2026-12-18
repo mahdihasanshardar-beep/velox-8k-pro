@@ -1,6 +1,6 @@
 {
-  "version": "2.11.2",
+  "version": "2.11.3",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.1 MB",
-  "notes": "VELOX 8K PRO v2.11.2: Added native Media3 multi-audio language & embedded subtitle track switcher (reads real tracks from MKV/MP4 movies), redesigned clean MX-Player-style player layout (top bar: Back / Title / Audio / CC / Boost / More; quick strip: Speed / Bg Audio / Rotate / Mini-Player; balanced bottom bar: Lock / Prev-Play-Next / 16:9 & Zoom), and dedicated 1-tap Audio & Subtitle popups with instant close."
+  "notes": "VELOX 8K PRO v2.11.3: Fixed pinned top profile header & 3D Spotlight card with smooth scrolling underneath (position: fixed + overflow-x: clip + dynamic spacer), redesigned signature crystal squircle floating play button, fixed Resume Now clipping & single-row search bar & full Hero duration text, and fixed native Mini-Player off-screen rotation bug, pure live-video Android System PiP (disabled autoEnter in mini-player + View.GONE WebView), and instant audio stop on PiP dismiss (X)."
 }
