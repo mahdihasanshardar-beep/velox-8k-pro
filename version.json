@@ -1,6 +1,6 @@
 {
-  "version": "2.11.4",
+  "version": "2.11.5",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "32.1 MB",
-  "notes": "VELOX 8K PRO v2.11.4: Seamless Mini-Player to Android System PiP when pressing Home (autoEnterEnabled + live setSourceRectHint tracking while dragging), instant pause of invisible background audio when exiting without PiP (manual Background Audio button still plays in background), and clear universal Picture-in-Picture / Mini-Player SVG icon."
+  "size": "32.2 MB",
+  "notes": "VELOX 8K PRO v2.11.5: Pure System PiP with Play/Pause RemoteAction + Mini-Player Mute/Close fix, distortion-free default fullscreen aspect ratio, 6-system categorized Player Settings Hub, bilingual version-aware Welcome Feature Tour (Mahdi's Special Cinema Universe), plus 15 new futuristic features (Mood Lighting, Eye-Care 45m Filter, Ghost Mode, Smart Audio, Cinema Ticket Card, Scene Bookmarks, Focus Vignette, Dual Touch Hold 0.5x/2x, Movie Accent Sync, Audio & Focus Guard, Binge Countdown, Mirror/Flip, Glow Slider, Resume Reminder Note, Subtitle Style Studio)."
 }
