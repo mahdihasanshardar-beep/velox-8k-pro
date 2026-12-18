@@ -1,6 +1,6 @@
 {
-  "version": "2.11.3",
+  "version": "2.11.4",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.1 MB",
-  "notes": "VELOX 8K PRO v2.11.3: Fixed pinned top profile header & 3D Spotlight card with smooth scrolling underneath (position: fixed + overflow-x: clip + dynamic spacer), redesigned signature crystal squircle floating play button, fixed Resume Now clipping & single-row search bar & full Hero duration text, and fixed native Mini-Player off-screen rotation bug, pure live-video Android System PiP (disabled autoEnter in mini-player + View.GONE WebView), and instant audio stop on PiP dismiss (X)."
+  "notes": "VELOX 8K PRO v2.11.4: Seamless Mini-Player to Android System PiP when pressing Home (autoEnterEnabled + live setSourceRectHint tracking while dragging), instant pause of invisible background audio when exiting without PiP (manual Background Audio button still plays in background), and clear universal Picture-in-Picture / Mini-Player SVG icon."
 }
