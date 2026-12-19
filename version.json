@@ -1,6 +1,6 @@
 {
-  "version": "2.11.7",
+  "version": "2.11.8",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.11.7: Real MediaStore Gallery save & native video thumbnail extractor for Cinema Ticket Card (landscape layout, zero black bars, auto-thumbnail + custom photo picker), unified Dual Touch Hold (0.5x Left / 2.0x Right) with drag cancellation so volume/brightness gestures never trigger speed hold, real-time delta-time preview playback, 5-second player controls auto-hide, quick AI Visual Filter button on top bar with true-color Night Vision + 8K AI Sharpen blend, new OLED Velvet, Soft Dream & zero-lag Crystal Clarity GPU filters (8 modes total), rock-solid background audio foreground service & track switching, Smart Sensors flat face-down debounce (1.2s + cooldown), 30-minute bilingual Eye-Care Break reminder popup, 0% minimum brightness control, and polished Upcoming Apps showcase (Account Book & Abdullah Intelligent Book)."
+  "notes": "VELOX 8K PRO v2.11.8: Live WYSIWYG 4K (2280\u00d73900) Futuristic VIP Collector Pass Cinema Ticket Card rendered directly inside the modal with verified scannable QR code (https://velox-8k-pro.fr.uptodown.com/android), title-only frosted marquee glass plate, 2\u00d72 bento spec tiles, and 100% pixel-exact 4K PNG Gallery export; native Android FileProvider image sharing (nativeShareImage) for Share Card; native ExoPlayer background playlist queue with REPEAT_MODE_ALL, onMediaItemTransition sync, and lock-screen notification prev/next controls so music continues seamlessly after screen lock or closing the app; mini-player popup close (\u2715) now hides only the popup while keeping background audio playing."
 }
