@@ -1,6 +1,6 @@
 {
-  "version": "2.11.6",
+  "version": "2.11.7",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.11.6: Critical fix for Pro & Share / futuristic feature buttons (resolved state & getVms scoping ReferenceErrors), redesigned Cinema Ticket Card as a vibrant native HTML/CSS VIP Digital Cinema Pass with official VELOX 8K logo and per-video live frame / thumbnail banner + Save PNG & Share fallback, added direct close (\u2715) buttons on Spatial Stats HUD & NPU Live HUD, instant non-blocking Wi-Fi Beam QR modal, auto-closing Player Settings drawer on HUD toggles, and z-index: 9999 layering across all modals."
+  "notes": "VELOX 8K PRO v2.11.7: Real MediaStore Gallery save & native video thumbnail extractor for Cinema Ticket Card (landscape layout, zero black bars, auto-thumbnail + custom photo picker), unified Dual Touch Hold (0.5x Left / 2.0x Right) with drag cancellation so volume/brightness gestures never trigger speed hold, real-time delta-time preview playback, 5-second player controls auto-hide, quick AI Visual Filter button on top bar with true-color Night Vision + 8K AI Sharpen blend, new OLED Velvet, Soft Dream & zero-lag Crystal Clarity GPU filters (8 modes total), rock-solid background audio foreground service & track switching, Smart Sensors flat face-down debounce (1.2s + cooldown), 30-minute bilingual Eye-Care Break reminder popup, 0% minimum brightness control, and polished Upcoming Apps showcase (Account Book & Abdullah Intelligent Book)."
 }
