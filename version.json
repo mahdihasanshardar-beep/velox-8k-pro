@@ -1,6 +1,6 @@
 {
-  "version": "2.11.9",
+  "version": "2.12.0",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.11.9: Real-time Cinema Ambient Glow (Ambilight edge sync) with top-bar quick shortcut button beside Subtitles, 4K Magnifier Loupe (2.8\u00d7 circular optical lens), Scene Preview Scrubbing floating thumbnail bubble above seekbar, Voice Focus Mode (Web Audio dialogue boost), Smart Silence Skipper (live RMS 2.6\u00d7 auto-skip), Local Watch Party QR Sync modal with BroadcastChannel real-time sync, Smart Pocket Shield OLED touch lock (1.2s hold-to-unlock ring), Custom Cinema Opening 1.5s branded launch intro, and distraction-free minimal cinema battery micro-bar beside remaining time."
+  "notes": "VELOX 8K PRO v2.12.0: Native floating mini-player overlay (Display over other apps / SYSTEM_ALERT_WINDOW) matching the in-app mini-player design when pressing Home or switching apps; Transparent Mode integrated directly into App Theme & Display with universal Opacity & Frosted Blur controls across all themes (zero-lag GPU backdrop); instant 75ms player HUD show/hide; universal Android Back button step-by-step navigation across every modal, drawer, sub-page, and folder (with video player back arrow kept visible); footer (version, developer credit & Upcoming Apps) moved exclusively inside Settings."
 }
