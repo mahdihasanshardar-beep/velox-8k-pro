@@ -1,6 +1,6 @@
 {
-  "version": "2.12.2",
+  "version": "2.12.3",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.12.2: Fixed in-app update installer so the Install APK button is always available with browser fallback, improved video playback & landscape rotation stability, faster tap-to-play response, and smoother floating mini-player controls."
+  "notes": "VELOX 8K PRO v2.12.3: Fixed black video screen during playback across all themes (Dark, Amoled, Adaptive, Liquid, Transparent) by clearing background grid layers and theme overrides behind the native video player."
 }
