@@ -1,6 +1,6 @@
 {
-  "version": "2.12.1",
+  "version": "2.12.2",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.12.1: Critical fix restoring transparent native ExoPlayer video punch-through & landscape rotation layout (removed accidental backdrop-filter on #previewModal/#playerFrameCard/#stageCanvasGrid, hid dashboard/pinned header while playing), removed heavy blur from repeated video/folder cards for instant tap-to-play responsiveness, lowered Ambilight sampling load, and ensured notification stop always dismisses the native floating mini-player overlay."
+  "notes": "VELOX 8K PRO v2.12.2: Fixed in-app update installer so the Install APK button is always available with browser fallback, improved video playback & landscape rotation stability, faster tap-to-play response, and smoother floating mini-player controls."
 }
