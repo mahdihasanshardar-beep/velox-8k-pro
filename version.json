@@ -1,6 +1,6 @@
 {
-  "version": "2.12.4",
+  "version": "2.12.5",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.12.4: Added Mahadi Cinema Universe (online-only portal with native in-app browser and EN/\u09ac\u09be\u0982\u09b2\u09be language sync), standalone Audio & Music Player with live mini-player sync, frosted glass blur slider fix, and new audio, lyrics, storage, Wi-Fi share, podcast, 8D orbit, focus, mood DNA, eco cinema & typography tools."
+  "size": "32.3 MB",
+  "notes": "VELOX 8K PRO v2.12.5: Added Next-Gen AI & Stealth Lab (8 modules), Cinema Studio Lab (6 modules), Cinema Night master switch, upgraded Mahadi Cinema Universe (search, filters, pinned favorites, watchlist, custom shortcuts, mood skins, auto-landscape, redirect shield, session timer, data meter, share card, tonight's pick, stats, countdown & reviews), video swipe right/left background audio with live seekable mini-player, and OTA minimize-to-background download pill."
 }
