@@ -1,6 +1,6 @@
 {
-  "version": "2.12.3",
+  "version": "2.12.4",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.2 MB",
-  "notes": "VELOX 8K PRO v2.12.3: Fixed black video screen during playback across all themes (Dark, Amoled, Adaptive, Liquid, Transparent) by clearing background grid layers and theme overrides behind the native video player."
+  "notes": "VELOX 8K PRO v2.12.4: Added Mahadi Cinema Universe (online-only portal with native in-app browser and EN/\u09ac\u09be\u0982\u09b2\u09be language sync), standalone Audio & Music Player with live mini-player sync, frosted glass blur slider fix, and new audio, lyrics, storage, Wi-Fi share, podcast, 8D orbit, focus, mood DNA, eco cinema & typography tools."
 }
