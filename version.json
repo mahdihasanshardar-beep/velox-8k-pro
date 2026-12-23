@@ -1,6 +1,6 @@
 {
-  "version": "2.12.10",
+  "version": "2.12.11",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.3 MB",
-  "notes": "VELOX 8K PRO v2.12.10: Removed setConstantBitrateSeekingEnabled(true) for native Matroska Cues seeking, enforced CLOSEST_SYNC in nativePlay, added STATE_BUFFERING (>3s) watchdog fallback, live ExoPlayer diagnostic pill/error toast, and true fullscreen edge-to-edge folder views & option modals."
+  "notes": "VELOX 8K PRO v2.12.11: Direct FileDataSource URI for faster large MKV seeking, fixed #previewMeta live diagnostic (HW+/SW, seekable/UNSEEKABLE, BUF/MUTE-FIX), tap #previewMeta to toggle HW+ <-> SW decoder instantly, and reduced scrub seek spam (200ms throttle)."
 }
