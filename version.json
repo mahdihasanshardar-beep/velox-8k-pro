@@ -1,6 +1,6 @@
 {
-  "version": "2.12.11",
+  "version": "2.12.12",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "32.3 MB",
-  "notes": "VELOX 8K PRO v2.12.11: Direct FileDataSource URI for faster large MKV seeking, fixed #previewMeta live diagnostic (HW+/SW, seekable/UNSEEKABLE, BUF/MUTE-FIX), tap #previewMeta to toggle HW+ <-> SW decoder instantly, and reduced scrub seek spam (200ms throttle)."
+  "size": "64.2 MB",
+  "notes": "VELOX 8K PRO v2.12.12: Upgraded Media3 to 1.11.1 (fixes androidx/media#3377 Tracks-after-Clusters MKV unseekable bug) and NextLib to 1.11.1-0.19.0, plus automatic FFmpeg libavformat (FfmpegMediaSourceFactory) fallback when a video reports UNSEEKABLE."
 }
