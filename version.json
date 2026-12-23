@@ -1,6 +1,6 @@
 {
-  "version": "2.12.13",
+  "version": "2.12.14",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "64.2 MB",
-  "notes": "VELOX 8K PRO v2.12.13: Added Native Android Voice-First AI Companion (online-only auto time greeting, remembers user name, native TextToSpeech + SpeechRecognizer, zero floating AI logo, A-to-Z folder/movie/volume/brightness/speed/diagnostic auto-fix/Watch-Buddy voice control, 3-strike guard with 24h online lock on AI & Mahadi Cinema Universe)."
+  "notes": "VELOX 8K PRO v2.12.14: Named AI voice companion 'Mahadi' with always-ready in-app wake-word loop (never dies while open & online), silent standby during movie playback (wakes immediately on 'Mahadi'), continuous conversation, and strict stop/cleanup on app pause/close."
 }
