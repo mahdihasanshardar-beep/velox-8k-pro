@@ -1,6 +1,6 @@
 {
-  "version": "2.12.12",
+  "version": "2.12.13",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "64.2 MB",
-  "notes": "VELOX 8K PRO v2.12.12: Upgraded Media3 to 1.11.1 (fixes androidx/media#3377 Tracks-after-Clusters MKV unseekable bug) and NextLib to 1.11.1-0.19.0, plus automatic FFmpeg libavformat (FfmpegMediaSourceFactory) fallback when a video reports UNSEEKABLE."
+  "notes": "VELOX 8K PRO v2.12.13: Added Native Android Voice-First AI Companion (online-only auto time greeting, remembers user name, native TextToSpeech + SpeechRecognizer, zero floating AI logo, A-to-Z folder/movie/volume/brightness/speed/diagnostic auto-fix/Watch-Buddy voice control, 3-strike guard with 24h online lock on AI & Mahadi Cinema Universe)."
 }
