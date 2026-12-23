@@ -1,6 +1,6 @@
 {
-  "version": "2.12.5",
+  "version": "2.12.6",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.3 MB",
-  "notes": "VELOX 8K PRO v2.12.5: Added Next-Gen AI & Stealth Lab (8 modules), Cinema Studio Lab (6 modules), Cinema Night master switch, upgraded Mahadi Cinema Universe (search, filters, pinned favorites, watchlist, custom shortcuts, mood skins, auto-landscape, redirect shield, session timer, data meter, share card, tonight's pick, stats, countdown & reviews), video swipe right/left background audio with live seekable mini-player, and OTA minimize-to-background download pill."
+  "notes": "VELOX 8K PRO v2.12.6: Universal playback reliability update \u2014 added auto FFmpeg (NextLib) software fallback & 2.2s frame-freeze watchdog (prevents stuck first frame & codec errors on any video quality), clean decoder/surface reset on video switch, optimized chunked streaming buffer for huge (100GB+) files, and tighter seek keyframe tolerance."
 }
