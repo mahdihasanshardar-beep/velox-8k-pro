@@ -1,6 +1,6 @@
 {
-  "version": "2.12.7",
+  "version": "2.12.8",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "32.3 MB",
-  "notes": "VELOX 8K PRO v2.12.7: Continuous DecoderCounters frame-freeze auto-recovery to NextLib FFmpeg, Dolby/DDP5.1/AC-3/DTS/TrueHD audio routing to FFmpeg, instant GPU seek preview bubble with direction delta, hidden empty (0-item) folders, vault unlock restores to original folder, and live OTA background download notification progress."
+  "notes": "VELOX 8K PRO v2.12.8: Instant CLOSEST_SYNC seeking for large MKV/4K/8K files, nativeSeek positionMs/time compatibility + watchdog reset, and fixed skipIntroBtn & sceneBookmarks seek calls."
 }
