@@ -1,6 +1,6 @@
 {
-  "version": "2.12.15",
+  "version": "2.12.16",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "64.2 MB",
-  "notes": "VELOX 8K PRO v2.12.15: Fixed MKV UNSEEKABLE on Back->reopen (always resets FFmpeg fallback flags in nativePlay), fixed Mahadi AI voice folder/video opening via real state.videos bridge + Bengali->English folder aliases + 'open any video', eliminated 'tudung' loop beeps & movie auto-pause (shake or top double-tap to wake), faster 1.18x pre-warmed TTS, and bundled Cloudflare Worker Gemini/Groq proxy."
+  "notes": "VELOX 8K PRO v2.12.16: Realistic 3-frame talking & blinking male AI avatar orb, live Cloudflare Worker (https://mahadi-ai.mahdihasanshardar.workers.dev) connected for Gemini Live-style regional language/tone mirroring and structured in-app voice actions, MKV back-reopen FFmpeg fix, beep mute & shake/double-tap wake."
 }
