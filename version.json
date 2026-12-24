@@ -1,6 +1,6 @@
 {
-  "version": "2.12.17",
+  "version": "2.12.18",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "64.2 MB",
-  "notes": "VELOX 8K PRO v2.12.17: Realistic 3-frame talking & blinking male AI avatar orb, live Cloudflare Worker (https://mahadi-ai.mahdihasanshardar.workers.dev) connected for Gemini Live-style regional language/tone mirroring and structured in-app voice actions, MKV back-reopen FFmpeg fix, beep mute & shake/double-tap wake."
+  "notes": "VELOX 8K PRO v2.12.18: Realistic 3-frame talking & blinking male AI avatar orb, live Cloudflare Worker (https://mahadi-ai.mahdihasanshardar.workers.dev) connected for Gemini Live-style regional language/tone mirroring and structured in-app voice actions, MKV back-reopen FFmpeg fix, beep mute & shake/double-tap wake."
 }
