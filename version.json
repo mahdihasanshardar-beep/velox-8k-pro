@@ -1,6 +1,6 @@
 {
   "version": "2.12.21",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "64.2 MB",
+  "size": "65.9 MB",
   "notes": "VELOX 8K PRO v2.12.21: Integrated Firebase Analytics & Crashlytics (project velox-8k-pro) for real-time active users, device models, countries, and crash reporting. Includes all prior player HUD & AI features."
 }
