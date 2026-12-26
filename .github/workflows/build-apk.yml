@@ -33,7 +33,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          
 
       - name: Install Pillow for App Icon
         run: python3 -m pip install --quiet pillow
@@ -48,7 +47,7 @@ jobs:
                 all { ArtifactRepository repo ->
                   if (repo instanceof MavenArtifactRepository) {
                     def repoUrl = repo.url.toString()
-                    if (repoUrl.startsWith('https://repo.maven.apache.org/maven2') || repoUrl.startsWith('https://repo1.maven.org/maven2')) {
+                    if (repoUrl.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
                       remove repo
                       maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
                     }
@@ -59,8 +58,8 @@ jobs:
             repositories {
               all { ArtifactRepository repo ->
                 if (repo instanceof MavenArtifactRepository) {
-                  def repoUrl = repo.url.toString()
-                  if (repoUrl.startsWith('https://repo.maven.apache.org/maven2') || repoUrl.startsWith('https://repo1.maven.org/maven2')) {
+                  def url = repo.url.toString()
+                  if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
                     remove repo
                     maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }
                   }
@@ -108,6 +107,8 @@ jobs:
               perms = "\n".join([
                   '    <uses-permission android:name="android.permission.INTERNET" />',
                   '    <uses-permission android:name="android.permission.WAKE_LOCK" />',
+                  '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',
+                  '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />',
                   '    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />',
                   '    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />',
                   '    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />',
@@ -119,6 +120,31 @@ jobs:
               if "supportsPictureInPicture" not in m:
                   m = m.replace('<activity', '<activity android:supportsPictureInPicture="true" android:resizeableActivity="true"', 1)
               open(manifest_path, 'w').write(m)
+
+          import glob
+          for ma_path in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
+              ma = open(ma_path).read()
+              if "onUserLeaveHint" not in ma and "class MainActivity" in ma:
+                  pip_methods = "\n".join([
+                      "",
+                      "    @Override",
+                      "    public void onUserLeaveHint() {",
+                      "        super.onUserLeaveHint();",
+                      "        com.velox.mediascanner.VeloxMediaScannerPlugin.onActivityUserLeaveHint(this);",
+                      "    }",
+                      "",
+                      "    @Override",
+                      "    public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, android.content.res.Configuration newConfig) {",
+                      "        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);",
+                      "        com.velox.mediascanner.VeloxMediaScannerPlugin.onActivityPipChanged(isInPictureInPictureMode);",
+                      "    }",
+                      "}",
+                  ])
+                  last_brace = ma.rfind("}")
+                  if last_brace != -1:
+                      ma = ma[:last_brace] + pip_methods
+                      open(ma_path, "w").write(ma)
+                      print("Patched MainActivity.java for Auto-PiP:", ma_path)
           EOF
 
       - name: Use Consistent Signing Keystore & Version (In-Place OTA)
@@ -137,7 +163,15 @@ jobs:
           while len(parts) < 3:
               parts.append(0)
           vcode = parts[0] * 10000 + parts[1] * 100 + parts[2]
-          bg = open("android/app/build.gradle").read()
+          if os.path.exists("android/variables.gradle"):
+              vg = re.sub(r'compileSdkVersion\s*=\s*\d+', 'compileSdkVersion = 36', open("android/variables.gradle").read())
+              vg = re.sub(r'minSdkVersion\s*=\s*\d+', 'minSdkVersion = 23', vg)
+              open("android/variables.gradle", "w").write(vg)
+          if os.path.exists("android/gradle.properties"):
+              gp = open("android/gradle.properties").read()
+              if "android.suppressUnsupportedCompileSdk" not in gp:
+                  open("android/gradle.properties", "w").write(gp.rstrip() + "\nandroid.suppressUnsupportedCompileSdk=35,36\n")
+          bg = re.sub(r'compileSdk(Version)?\s+\d+', 'compileSdk 36', open("android/app/build.gradle").read())
           bg = re.sub(r'versionCode\s+\d+', f'versionCode {vcode}', bg)
           bg = re.sub(r'versionName\s+"[^"]+"', f'versionName "{ver}"', bg)
           ks_path = os.path.expanduser("~/.android/debug.keystore").replace("\\", "/")
@@ -155,6 +189,54 @@ jobs:
               )
               bg = bg.replace("    buildTypes {", sign_block, 1)
               bg = re.sub(r'buildTypes\s*\{\s*release\s*\{', 'buildTypes {\n        debug {\n            signingConfig signingConfigs.debug\n        }\n        release {', bg, count=1)
+          if "coreLibraryDesugaringEnabled" not in bg:
+              if re.search(r'compileOptions\s*\{', bg):
+                  bg = re.sub(r'compileOptions\s*\{', 'compileOptions {\n        coreLibraryDesugaringEnabled true', bg, count=1)
+              else:
+                  bg = re.sub(r'\bandroid\s*\{', 'android {\n    compileOptions {\n        coreLibraryDesugaringEnabled true\n        sourceCompatibility JavaVersion.VERSION_17\n        targetCompatibility JavaVersion.VERSION_17\n    }', bg, count=1)
+          # --- Firebase Analytics + Crashlytics Integration ---
+          import shutil
+          if os.path.exists("google-services.json"):
+              shutil.copy2("google-services.json", "android/app/google-services.json")
+              print("Copied google-services.json -> android/app/google-services.json")
+              root_bg_path = "android/build.gradle"
+              if os.path.exists(root_bg_path):
+                  rbg = open(root_bg_path).read()
+                  if "com.google.gms:google-services" not in rbg:
+                      rbg = re.sub(
+                          r'(classpath\s+[\x27"]com\.android\.tools\.build:gradle:[^\x27"]+[\x27"])',
+                          r"\1\n        classpath 'com.google.gms:google-services:4.4.2'\n        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.2'",
+                          rbg,
+                          count=1
+                      )
+                  elif "firebase-crashlytics-gradle" not in rbg:
+                      rbg = re.sub(
+                          r'(classpath\s+[\x27"]com\.google\.gms:google-services:[^\x27"]+[\x27"])',
+                          r"\1\n        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.2'",
+                          rbg,
+                          count=1
+                      )
+                  open(root_bg_path, "w").write(rbg)
+              if "firebase-analytics" not in bg:
+                  deps_matches = list(re.finditer(r'dependencies\s*\{', bg))
+                  if deps_matches:
+                      dm = deps_matches[-1]
+                      fb_deps = (
+                          "\n    implementation platform('com.google.firebase:firebase-bom:33.7.0')"
+                          "\n    implementation 'com.google.firebase:firebase-analytics'"
+                          "\n    implementation 'com.google.firebase:firebase-crashlytics'"
+                      )
+                      bg = bg[:dm.end()] + fb_deps + bg[dm.end():]
+              if "apply plugin: 'com.google.firebase.crashlytics'" not in bg:
+                  gs_line = "" if "com.google.gms.google-services" in bg else "    apply plugin: 'com.google.gms.google-services'\n"
+                  bg = bg.rstrip() + "\n\nif (file('google-services.json').exists()) {\n" + gs_line + "    apply plugin: 'com.google.firebase.crashlytics'\n}\n"
+              print("Injected Firebase Analytics & Crashlytics into Gradle.")
+          if "desugar_jdk_libs" not in bg:
+              matches = list(re.finditer(r'dependencies\s*\{', bg))
+              if matches:
+                  m = matches[-1]
+                  bg = bg[:m.end()] + "\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'" + bg[m.end():]
+          assert "coreLibraryDesugaringEnabled" in bg and "desugar_jdk_libs" in bg, "Failed to inject desugaring!" 
           open("android/app/build.gradle", "w").write(bg)
           print(f"Configured Android versionCode={vcode}, versionName={ver}, keystore={ks_path}")
           PYEOF
@@ -179,7 +261,7 @@ jobs:
           name: velox-8k-pro-apk
           path: velox-8k-pro.apk
 
-      - name: Publish GitHub Release APK (For In-Place OTA)
+      - name: Publish GitHub Release APK (For In-App OTA)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
