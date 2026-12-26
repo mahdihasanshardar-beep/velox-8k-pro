@@ -1,6 +1,6 @@
 {
-  "version": "2.12.20",
+  "version": "2.12.21",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "64.2 MB",
-  "notes": "VELOX 8K PRO v2.12.20: Auto-hide video player header & controls when audio track, subtitle, or settings popups open; swapped opposite-side Volume (left) & Brightness (right) arc HUD indicators so fingers never block percentages while swiping. Includes all prior AI & cinema features."
+  "notes": "VELOX 8K PRO v2.12.21: Integrated Firebase Analytics & Crashlytics (project velox-8k-pro) for real-time active users, device models, countries, and crash reporting. Includes all prior player HUD & AI features."
 }
