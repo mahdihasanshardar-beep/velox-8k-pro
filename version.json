@@ -1,6 +1,6 @@
 {
-  "version": "2.12.24",
+  "version": "2.12.25",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "65.9 MB",
-  "notes": "VELOX 8K PRO v2.12.24: Removed #veloxAmbientPosterGlow red/orange haze over video playback for 100% pure true-black original colors, plus perfected 3.5s auto-hide & tap-to-toggle player HUD controls."
+  "size": "66.0 MB",
+  "notes": "VELOX 8K PRO v2.12.25: Smooth anti-stall playback buffer & safe HW+/SW decoder switch (surface attach before prepare, no false UNSEEKABLE, protected resume position), plus full A-to-Z Player UI Customizer in Settings > Buttons & File."
 }
