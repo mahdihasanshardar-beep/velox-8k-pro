@@ -1,6 +1,6 @@
 {
-  "version": "2.12.25",
+  "version": "2.12.26",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.0 MB",
-  "notes": "VELOX 8K PRO v2.12.25: Smooth anti-stall playback buffer & safe HW+/SW decoder switch (surface attach before prepare, no false UNSEEKABLE, protected resume position), plus full A-to-Z Player UI Customizer in Settings > Buttons & File."
+  "notes": "VELOX 8K PRO v2.12.26: Anti-hang lightweight 32MB/2-12s buffer, window-level FLAG_KEEP_SCREEN_ON during playback, and upgraded Player UI Customizer with Live Peek, glowing target element highlight, floating live readout pill, and mini sample preview chips."
 }
