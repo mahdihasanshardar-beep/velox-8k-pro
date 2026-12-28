@@ -1,6 +1,6 @@
 {
-  "version": "2.12.23",
+  "version": "2.12.24",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "65.9 MB",
-  "notes": "VELOX 8K PRO v2.12.23: Crystal-clear zero-haze video playback, Dolby Atmos Spatial Audio toggle, AI Live Subtitle (Recognizing speech...), fast same-folder thumbnail queue strip, fixed portrait layout, plus Firebase Analytics & Crashlytics."
+  "notes": "VELOX 8K PRO v2.12.24: Removed #veloxAmbientPosterGlow red/orange haze over video playback for 100% pure true-black original colors, plus perfected 3.5s auto-hide & tap-to-toggle player HUD controls."
 }
