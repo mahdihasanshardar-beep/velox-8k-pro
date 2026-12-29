@@ -1,6 +1,6 @@
 {
-  "version": "2.12.27",
+  "version": "2.12.28",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.0 MB",
-  "notes": "VELOX 8K PRO v2.12.27: Upgraded Mahadi AI Studio (solid true-black neon HUD, live radial canvas visualizer, draggable full-text minimized card, strict explicit commands, Live News tab, Gemini Live API WS support, and beep-muted native Android SpeechRecognizer with <300ms Bengali ASR) + dual dashboard switch (VELOX clean folder-only mode & VELOX Premium)."
+  "notes": "VELOX 8K PRO v2.12.28: Fixed Android 11+ native SpeechRecognizer discovery by adding RecognitionService <queries> to AndroidManifest.xml + OEM fallback + readable mic error names, added automatic Live News RSS fallback when Worker /news is unreachable, cleared stale demo chat history, and passed real device folders/videos to Mahadi AI."
 }
