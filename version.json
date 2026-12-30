@@ -1,6 +1,6 @@
 {
-  "version": "2.12.30",
+  "version": "2.12.31",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.2 MB",
-  "notes": "VELOX 8K PRO v2.12.30: True-black AMOLED/Dark folder backgrounds with mode-adaptive styling, upgraded Series & Season auto-grouper (EN/BN), fixed Audio folder back navigation, fixed voice mic conflict & legacy listener hijack + 429 retry + larger transcript, full safe in-app AI access with strict security guard & zero fake playback for missing media."
+  "notes": "VELOX 8K PRO v2.12.31: Native Android BN/EN TTS voice replies for Mahadi AI, auto-recovery for MIC_ERR_11/DISCONNECTED/NO_MATCH, faster 429 failover, Bangla trailing-number series auto-grouping (Pattern 5), global scroll-to-top reset across all folders & tabs, transparent Play/Pause deck, live Seek \u2191\u2193 vertical position slider (15%-85%) for seekHudPill & thumbnail preview, and auto-reset scroll/accordions in Player UI Customizer."
 }
