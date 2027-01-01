@@ -1,6 +1,6 @@
 {
-  "version": "2.12.33",
+  "version": "2.12.34",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.2 MB",
-  "notes": "VELOX 8K PRO v2.12.33: Clean folder landing & pull-to-refresh auto-return, folder & Settings sub-page scroll save/restore, zero-lag New Year 2027 features (Cinema Mood Shelf, Aurora Midnight 2027 Skin, Offline 2027 Cinema Wrapped with PNG poster export, Smart Binge Timer & Auto-Recap Bookmarks), plus Neumo Light & Neumo Dark Soft UI skins for both Full-App and Player UI."
+  "notes": "VELOX 8K PRO v2.12.34: Smooth zero-jitter cold launch & pull-to-refresh (coalesced folder align + overflow-anchor fix + single atomic Back scroll restore), full-screen Android immersive mode with clean landscape-to-portrait return, fixed missing Audio folder music icon (folder-music -> music), and fixed Audio Player hardware Back handling (#audioPlayerModal)."
 }
