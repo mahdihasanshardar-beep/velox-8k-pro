@@ -1,6 +1,6 @@
 {
-  "version": "2.12.32",
+  "version": "2.12.33",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.2 MB",
-  "notes": "VELOX 8K PRO v2.12.32: Native Android BN/EN TTS voice replies for Mahadi AI, auto-recovery for MIC_ERR_11/DISCONNECTED/NO_MATCH, faster 429 failover, Bangla trailing-number series auto-grouping (Pattern 5), global scroll-to-top reset across all folders & tabs, transparent Play/Pause deck, live Seek \u2191\u2193 vertical position slider (15%-85%) for seekHudPill & thumbnail preview, and auto-reset scroll/accordions in Player UI Customizer."
+  "notes": "VELOX 8K PRO v2.12.33: Clean folder landing & pull-to-refresh auto-return, folder & Settings sub-page scroll save/restore, zero-lag New Year 2027 features (Cinema Mood Shelf, Aurora Midnight 2027 Skin, Offline 2027 Cinema Wrapped with PNG poster export, Smart Binge Timer & Auto-Recap Bookmarks), plus Neumo Light & Neumo Dark Soft UI skins for both Full-App and Player UI."
 }
