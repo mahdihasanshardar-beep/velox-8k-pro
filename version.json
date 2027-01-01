@@ -1,6 +1,6 @@
 {
-  "version": "2.12.35",
+  "version": "2.12.36",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
-  "size": "65.8 MB",
-  "notes": "VELOX 8K PRO v2.12.35: New ultra-sharp futuristic VELOX 8K PRO logo with true 108dp Android adaptive icon safe-zone (zero crop, zero blur), permanent zero-jump Frame-1 library layout, Smart Stream Link Bar (YouTube/Vimeo/Dailymotion/MP4/HLS), Pin Favorite Folders, Quick Thumbnail Preview with Select button, Offline Subtitle Sync Nudger, Kids Lock Timer Mode, Memory-Jump Moment Bookmarks, Wait-for-Me Auto-Pause Radar, instant NEW badge sync with rewind-to-start rule, and resume-position preservation fix."
+  "size": "66.2 MB",
+  "notes": "VELOX 8K PRO v2.12.36: Re-centered & ultra-sharpened futuristic VELOX 8K PRO launcher icon (tight-cropped dead-center master + 0.68 108dp adaptive safe-zone + contrast/UnsharpMask crispness boost) so both the V prism and full VELOX 8K PRO text appear crystal clear with zero cropping on every Android launcher."
 }
