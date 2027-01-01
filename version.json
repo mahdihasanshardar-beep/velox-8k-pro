@@ -1,6 +1,6 @@
 {
-  "version": "2.12.36",
+  "version": "2.12.37",
   "apkUrl": "https://github.com/mahdihasanshardar-beep/velox-8k-pro/releases/latest/download/velox-8k-pro.apk",
   "size": "66.2 MB",
-  "notes": "VELOX 8K PRO v2.12.36: Re-centered & ultra-sharpened futuristic VELOX 8K PRO launcher icon (tight-cropped dead-center master + 0.68 108dp adaptive safe-zone + contrast/UnsharpMask crispness boost) so both the V prism and full VELOX 8K PRO text appear crystal clear with zero cropping on every Android launcher."
+  "notes": "VELOX 8K PRO v2.12.37: Critical fix for tab switching (Recent, Vault, Audio, Settings) \u2014 scoped #vxZeroJumpLayout to #viewLibrary:not(.hidden) and added #viewLibrary.hidden { display: none !important } so Library never stays stuck on top of other tabs."
 }
